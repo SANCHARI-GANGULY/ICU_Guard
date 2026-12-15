@@ -16,6 +16,10 @@ npm ci
 
 To persist synthetic/demo patient records in Supabase, copy `backend/.env.example` to `backend/.env`, then set `SUPABASE_URL` and `SUPABASE_ANON_KEY` from the Supabase project's API settings. Fill both values before starting with `ICUGUARD_STORAGE=supabase`; the backend reports an error rather than falling back when this mode is selected but the values are blank. Use `ICUGUARD_STORAGE=sqlite` for local storage instead. The backend uses Supabase REST and Storage APIs; no direct database URL is used, and credentials are not read by the frontend. Run `backend/supabase_schema.sql` once in Supabase's SQL Editor to create the tables, public demo policies, RPC, and private attachment bucket. Patient attachments accept PDF/JPEG/PNG files up to 10 MB. This configuration intentionally permits anonymous read/write access and is unsafe for real or identifiable patient records. The `.env` file is ignored by Git.
 
+## Deploy to Vercel
+
+Import the repository with its root directory set to `.`. `vercel.json` configures the Vite build, `dist` output, and Python API function routes. Add `ICUGUARD_STORAGE=supabase`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_STORAGE_BUCKET=clinical-attachments` to the Vercel project's Production environment variables, then redeploy. Do not add a `VITE_` prefix to backend credentials. The anonymous SQL policies remain demo-only.
+
 Run these in separate terminals:
 
 ```powershell
