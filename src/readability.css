@@ -1,0 +1,60 @@
+/* Clinical summaries remain legible at regular zoom and on smaller screens. */
+html{overflow-x:clip}
+.panel,.main-shell{min-width:0}
+.page-heading p{font-size:13px;color:#677d70}
+.eyebrow{font-size:10px;color:#657d6c}
+.workspace-label{color:#718574}
+.brand small,.profile small,.dataset-status small{color:#718573}
+.sidebar .nav-item.three-control{font-size:13px;color:#637969}
+.stat-top{font-size:12px;color:#617b66}
+.stat-card p{font-size:10px;color:#70866d}
+.banner-kicker{font-size:11px;color:#52775b}
+.care-banner p{font-size:12px;color:#617e65}
+.banner-button.three-control{font-size:11px}
+.panel-heading h2{font-size:15px}
+.panel-heading p{font-size:11px;color:#778d72}
+.search-field input,select{font-size:11px;color:#637e62}
+.patient-link{font-size:12px;color:#3c6447}
+td{font-size:12px;color:#4c6e4e}
+th{font-size:11px;color:#6a8669}
+.patient-identity small{font-size:10px;color:#728c6c}
+.unit{font-size:10px;color:#7b9273}
+.cohort-inline{font-size:9px}
+.badge{font-size:10px}
+.badge.high{color:#a25b50}
+.badge.moderate{color:#977020}
+.badge.low{color:#4e7f56}
+.risk-value b{font-size:11px;color:#657f5b}
+.pagination{font-size:10px;color:#72896a}
+.risk-legend>div,.risk-legend b{font-size:11px;color:#63815a}
+.risk-legend small{font-size:10px;color:#7d9673}
+.tiny-label,.panel-footnote{font-size:10px;color:#748f67}
+.alert-item b{font-size:11px;color:#6e7b4d}
+.alert-item p{font-size:10px;color:#788867}
+.alert-item small{font-size:9px;color:#819375}
+.all-alerts.three-control{font-size:11px}
+.model-strip b{font-size:12px}
+.model-strip p{font-size:10px;color:#768d66}
+.model-strip .three-control{font-size:11px}
+footer{font-size:10px;color:#7f9273}
+.prose,.limitations ul{color:#6c855e}
+.prose dd,.detail-columns dd{color:#496e42}
+.hash{color:#597c48}
+.feature-list span{color:#65844f}
+.info-note{color:#6b8754}
+.alert-content p{font-size:11px;color:#6e855d}
+.alert-content small{font-size:10px;color:#839571}
+.detail-header .eyebrow{font-size:9px}
+.patient-meta{color:#6a8757}
+.risk-detail span{color:#7b895e}
+.risk-detail p,.risk-detail small{font-size:10px;color:#8a946e}
+.vital-card>span{font-size:11px;color:#6c8b54}
+.vital-card small{font-size:10px;color:#7d9665}
+.flag-list li{font-size:11px;color:#73885a}
+.context-note{font-size:10px;color:#859670}
+.detail-columns dl{font-size:11px;color:#70895a}
+.patient-chart>small{font-size:10px;color:#77995c}
+.chart-heading p{font-size:10px;color:#77965e}
+.about-modal p{color:#6f8b5c}
+@media(max-width:800px){.page-heading p{font-size:11px}.eyebrow{font-size:9px}.stat-card p{font-size:9px}.risk-legend>div,.risk-legend b{font-size:10px}.risk-legend small{font-size:9px}.panel-footnote{font-size:9px}.model-strip b{font-size:11px}.model-strip .three-control{font-size:10px}}
+@media(max-width:640px){.right-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading p{font-size:11px}.eyebrow{font-size:8px}.care-banner p{font-size:11px}.stat-top{font-size:11px}.stat-card p{font-size:9px;line-height:1.5;min-height:27px}.panel-heading h2{font-size:13px}.panel-heading p{font-size:10px}.badge{font-size:9px}.patient-identity small{font-size:10px}.alert-item b{font-size:10px}.alert-item p{font-size:9px}.alert-item small{font-size:8px}.all-alerts.three-control{font-size:9px}.tiny-label{font-size:8px}.risk-legend small{font-size:8px}.risk-legend b{gap:4px}.risk-legend>div{font-size:9px}.model-strip p{font-size:9px}.model-strip .three-control{font-size:9px}.risk-panel .risk-legend{padding:0 11px}.risk-panel .donut-wrap{width:135px;height:135px}footer{font-size:9px}.vital-card>span{font-size:10px}.vital-card small{font-size:9px}}

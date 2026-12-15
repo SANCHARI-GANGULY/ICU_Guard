@@ -1,0 +1,69 @@
+/* Readable clinical type scale. Loaded last so mobile layouts retain legible text. */
+:root{--care-ink:#1e293b;--care-secondary:#475569;--care-caption:#526174}
+.operational-shell{font-size:16px;color:var(--care-ink);font-weight:400;line-height:1.55}
+.operational-shell :is(h1,h2,h3){color:var(--care-ink);font-weight:500}
+.operational-shell .care-page-heading h1{font-size:40px;line-height:1.2}
+.operational-shell .care-page-heading p,
+.operational-shell :is(.care-form-modal,.observation-form)>p,
+.operational-shell :is(.care-empty-note,.onboarding>p,.care-diagnosis,.clinical-ai p,.clinical-alert-row p,.observation-history-row p,.care-entry-prompt,.care-quality-note,.care-reasons p,.settings-error,.care-success){font-size:15px;color:var(--care-secondary);line-height:1.65}
+.operational-shell .care-page-heading>div:first-child>span,
+.operational-shell :is(.care-form-modal,.observation-form)>header span,
+.operational-shell :is(.onboarding>span,.onboarding-steps,.care-kpis small,.care-card-note,.care-big-number small,.care-footer,.care-muted,.care-trend-heading p,.clinical-ai small,.clinical-record>header span,.record-demographics,.observation-history-row>small,.observation-history-row time,.activity-row small,.activity-row time,.clinical-alert-row small){font-size:13px;color:var(--care-caption);line-height:1.6}
+.operational-shell :is(.care-form-grid label,.care-single-label,.measurement-time-field>label){font-size:15px;font-weight:500;color:#334155;line-height:1.5}
+.operational-shell :is(.care-form-grid input,.care-form-grid select,.care-form-grid textarea,.care-single-label input,.care-registry-tools input,.care-main select){font-size:16px;color:var(--care-ink);min-height:44px}
+.operational-shell :is(input,textarea)::placeholder{color:#64748b;opacity:1}
+.operational-shell .measurement-input small{font-size:13px;color:var(--care-secondary)}
+.operational-shell :is(.entry-note,.measurement-time-field>small,.care-form-modal footer>span,.observation-form footer>span){font-size:13px;color:var(--care-secondary);line-height:1.6}
+.operational-shell .measurement-time-field .measurement-time-error,
+.operational-shell .settings-error{color:#a51c30}
+.operational-shell :is(.care-form-modal h2,.observation-form h2,.clinical-record>header h2){font-size:27px;line-height:1.3;font-weight:500;color:var(--care-ink)}
+.operational-shell .analytics-card-heading h2{font-size:20px;font-weight:500;color:var(--care-ink)}
+.operational-shell :is(.care-kpis article>span,.department-summary,.activity-row b,.care-trend-heading h3,.record-section-title,.observation-history-row>div){font-size:15px;color:#334155}
+.operational-shell .care-kpis strong{color:#244e84;font-weight:500}
+.operational-shell .care-kpis .pink strong{color:#94436a}
+.operational-shell .care-kpis .orange strong{color:#9c541a}
+.operational-shell .department-summary b{color:#334155;font-weight:600}
+.operational-shell .department-tag{font-size:13px;color:#3f5877;min-width:94px}
+.operational-shell .operational-patients :is(td,.patient-link){font-size:15px;color:var(--care-ink)}
+.operational-shell .operational-patients th{font-size:13px;color:#475569;font-weight:600}
+.operational-shell .operational-patients td small{font-size:13px;color:var(--care-caption);overflow-wrap:anywhere}
+.operational-shell .care-status{font-size:13px;font-weight:500;line-height:1.4;color:#276344}
+.operational-shell .care-status.pending{color:#475569}
+.operational-shell .care-status.moderate{color:#805500}
+.operational-shell .care-status.high{color:#a32950}
+.operational-shell .current-vitals article>span{font-size:14px;color:#3c4e66;font-weight:500}
+.operational-shell .current-vitals b{font-size:32px;color:#244e84;font-weight:500}
+.operational-shell .current-vitals :is(b small,article>small){font-size:12px;color:var(--care-secondary);line-height:1.5}
+.operational-shell .clinical-ai>span{font-size:14px;color:#51406d;font-weight:500}
+.operational-shell :is(.central-assessment>div>span:first-child,.central-assessment strong small){font-size:14px;color:#475569}
+.operational-shell :is(.care-main,.care-form-modal,.clinical-record) .three-control{font-size:14px;font-weight:500;min-height:40px;color:#334155}
+.operational-shell .three-control.primary,
+.operational-shell .site-dock .three-control.selected,
+.operational-shell .department-tabs .three-control.active{color:#fff}
+.operational-shell .site-dock .three-control{font-size:14px;font-weight:500;min-height:40px;color:#334155}
+.operational-shell .research-status{font-size:13px;color:#475569}
+.operational-shell .department-tabs{flex-wrap:wrap;gap:9px}
+.operational-shell :is(.care-form-modal,.observation-form) header .three-control,
+.operational-shell .clinical-record header .three-control{min-height:36px;width:36px;height:36px}
+.operational-shell .recharts-cartesian-axis-tick-value{font-size:12px;fill:#475569}
+.home-site{color:var(--care-ink)}
+.home-site :is(.introduction-grid p,.care-editorial-copy>p,.workflow-heading p,.workflow-cards p){font-size:17px;color:#435568;line-height:1.75}
+.home-site :is(.section-index,.home-facts span,.home-facts p,.home-footer>span){font-size:14px;color:#475569;line-height:1.6}
+.home-site .three-control,.home-site .editorial-links .three-control{font-size:15px;color:#334155;font-weight:500}
+.hero-access a{font-size:14px;color:#fff;background:#1b2c3ed9}
+@media(max-width:640px){
+ .operational-shell .care-page-heading{align-items:flex-start;gap:16px;flex-wrap:wrap}
+ .operational-shell .care-page-heading h1{font-size:32px}
+ .operational-shell .care-page-heading p{max-width:none}
+ .operational-shell .care-page-heading>div:last-child{margin-top:0}
+ .operational-shell :is(.care-form-modal h2,.observation-form h2,.clinical-record>header h2){font-size:24px}
+ .operational-shell .care-form-grid{grid-template-columns:1fr;gap:18px}
+ .operational-shell .care-form-modal,.operational-shell .clinical-record{padding:24px 20px}
+ .operational-shell .onboarding-steps{flex-wrap:wrap;gap:12px 20px}
+ .operational-shell .clinical-alert-row>.care-status{margin-left:0}
+ .operational-shell .activity-row time{margin-left:0}
+ .operational-shell .care-trend-heading{flex-wrap:wrap;gap:12px}
+ .operational-shell .care-trend-heading select{max-width:100%}
+ .operational-shell .current-vitals b{font-size:29px}
+ .home-site :is(.introduction-grid p,.care-editorial-copy>p,.workflow-heading p,.workflow-cards p){font-size:16px}
+}

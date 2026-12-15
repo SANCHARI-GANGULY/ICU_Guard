@@ -1,0 +1,10 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './ClinicalApp';
+import './styles.css';
+import './readability.css';
+import './website.css';
+import './intelligence.css';
+import './clinical.css';
+import './typography.css';
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
