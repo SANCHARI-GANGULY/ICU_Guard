@@ -1,0 +1,9 @@
+.patient-files{margin:28px 0;padding-top:20px;border-top:1px solid #e4ebf5}
+.patient-file-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:#5d7698;font-size:11px;cursor:pointer}
+.patient-file-upload input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.patient-file-upload:focus-within{outline:2px solid #8eafde;outline-offset:2px}
+.patient-file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e6edf8;color:#8195b2}
+.patient-file-row>span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:11px}
+.patient-file-row small{display:block;margin-top:4px;color:#a6b5ca;font-size:9px}
+.patient-file-row>a{display:inline-flex;padding:8px;color:#718bad}
+.patient-file-row .three-control{min-height:32px;width:32px;padding:6px;border-radius:8px}

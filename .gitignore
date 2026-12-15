@@ -11,6 +11,9 @@ package/
 shared-chat.html
 backend/alerts.sqlite3*
 backend/clinical.sqlite3*
+backend/.env
+backend/.env.*
+!backend/.env.example
 artifacts/*
 !artifacts/model.joblib
 !artifacts/metadata.json

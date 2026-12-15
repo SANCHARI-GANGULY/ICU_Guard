@@ -2,12 +2,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 import json
 import joblib
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from .clinical import create_clinical_router, database
+from .clinical import clinical_store, create_clinical_router, initialize_database
 
 ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / 'backend' / '.env')
 STATE = {}
 
 
@@ -19,8 +21,7 @@ async def lifespan(app):
     STATE['bundle'] = joblib.load(model_path)
     STATE['metadata'] = json.loads((ROOT / 'artifacts/metadata.json').read_text())
     # Training rows are never loaded into the operational patient registry.
-    with database():
-        pass
+    initialize_database()
     yield
     STATE.clear()
 
@@ -42,6 +43,6 @@ app.include_router(create_clinical_router(STATE))
 
 @app.get('/api/health')
 def health():
-    with database() as con:
-        count = con.execute('SELECT count(*) FROM clinical_patients').fetchone()[0]
+    with clinical_store() as store:
+        count = len(store.patients())
     return dict(status='ready', model_version=STATE['metadata']['version'], registered_patients=count)

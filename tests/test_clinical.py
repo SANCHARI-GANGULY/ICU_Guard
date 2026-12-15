@@ -2,13 +2,16 @@ from datetime import datetime, timezone, timedelta
 import uuid
 import re
 import pytest
+import httpx
 from fastapi.testclient import TestClient
 from backend import clinical, service
+from backend.supabase_store import SupabaseStore
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(clinical, 'CLINICAL_DB', tmp_path / 'clinical.sqlite3')
+    monkeypatch.setenv('ICUGUARD_STORAGE', 'sqlite')
     with TestClient(service.app) as client:
         yield client
 
@@ -33,6 +36,81 @@ def test_training_rows_are_not_operational_patients(client):
     assert client.get('/api/health').json()['registered_patients'] == 0
     assert 'patients' not in service.STATE and 'by_id' not in service.STATE
     assert client.get('/api/patients').status_code == 404
+
+
+def test_supabase_mode_requires_project_url_and_anon_key(monkeypatch):
+    monkeypatch.setenv('ICUGUARD_STORAGE', 'supabase')
+    monkeypatch.delenv('SUPABASE_URL', raising=False)
+    monkeypatch.delenv('SUPABASE_ANON_KEY', raising=False)
+    with pytest.raises(RuntimeError, match='SUPABASE_URL is required'):
+        with clinical.clinical_store():
+            pass
+    monkeypatch.setenv('SUPABASE_URL', 'https://demo.supabase.co')
+    with pytest.raises(RuntimeError, match='SUPABASE_ANON_KEY is required'):
+        with clinical.clinical_store():
+            pass
+
+
+def test_supabase_rest_uses_anon_key_without_exposing_it_in_request_url():
+    requests = []
+    def respond(request):
+        requests.append(request)
+        if '/storage/' in request.url.path:
+            return httpx.Response(200, json={'Key': 'clinical-attachments/ICU-1/demo'})
+        return httpx.Response(200, json=[{'id': 'ICU-1'}])
+    store = SupabaseStore(
+        'https://demo.supabase.co', 'test-anon-key', 'clinical-attachments',
+        transport=httpx.MockTransport(respond))
+    try:
+        assert store.select('clinical_patients', {'select': 'id'}) == [{'id': 'ICU-1'}]
+        assert requests[0].headers['apikey'] == 'test-anon-key'
+        assert requests[0].headers['authorization'] == 'Bearer test-anon-key'
+        assert 'test-anon-key' not in str(requests[0].url)
+        store.upload('ICU-1/demo.pdf', b'demo', 'application/pdf')
+        assert requests[1].url.path == '/storage/v1/object/clinical-attachments/ICU-1/demo.pdf'
+        assert requests[1].headers['apikey'] == 'test-anon-key'
+    finally:
+        store.close()
+
+
+def test_patient_file_upload_download_and_delete(client):
+    patient_id = register(client)
+    endpoint = f'/api/clinical/patients/{patient_id}/files'
+    uploaded = client.post(endpoint, files={'file': ('summary.pdf', b'demo document', 'application/pdf')})
+    assert uploaded.status_code == 201, uploaded.text
+    metadata = uploaded.json()
+    assert metadata['file_name'] == 'summary.pdf'
+    assert metadata['file_size'] == len(b'demo document')
+    assert client.get(endpoint).json()['items'][0]['id'] == metadata['id']
+    downloaded = client.get(f'{endpoint}/{metadata["id"]}/download')
+    assert downloaded.content == b'demo document'
+    assert downloaded.headers['content-type'] == 'application/pdf'
+    assert client.delete(f'{endpoint}/{metadata["id"]}').status_code == 200
+    assert client.get(endpoint).json()['items'] == []
+
+
+def test_patient_file_upload_rejects_disallowed_types(client):
+    patient_id = register(client)
+    response = client.post(
+        f'/api/clinical/patients/{patient_id}/files',
+        files={'file': ('notes.txt', b'not allowed', 'text/plain')})
+    assert response.status_code == 415
+
+
+def test_patient_file_upload_rejects_extension_type_mismatch(client):
+    patient_id = register(client)
+    response = client.post(
+        f'/api/clinical/patients/{patient_id}/files',
+        files={'file': ('notes.pdf', b'not png', 'image/png')})
+    assert response.status_code == 415
+
+
+def test_patient_file_upload_enforces_ten_megabyte_limit(client):
+    patient_id = register(client)
+    response = client.post(
+        f'/api/clinical/patients/{patient_id}/files',
+        files={'file': ('large.pdf', b'x' * (clinical.MAX_UPLOAD_BYTES + 1), 'application/pdf')})
+    assert response.status_code == 413
 
 
 def test_registration_starts_without_measurements(client):
@@ -170,7 +248,9 @@ def test_late_entries_do_not_replace_newer_measured_values(client):
     endpoint = f'/api/clinical/patients/{patient_id}/observations'
     client.post(endpoint, json=payload(NORMAL))
     late = (datetime.now(timezone.utc)-timedelta(minutes=10)).isoformat()
-    client.post(endpoint, json=payload(dict(heart_rate=140), 'ECG', observed_at=late))
+    late_result = client.post(endpoint, json=payload(dict(heart_rate=140), 'ECG', observed_at=late)).json()['assessment']
+    assert late_result['status'] == 'low'
+    assert client.get('/api/clinical/alerts').json()['total'] == 0
     record = client.get('/api/clinical/patients/'+patient_id).json()
     assert record['assessment']['latest']['heart_rate'] == 80
     assert len(record['observations']) == 2

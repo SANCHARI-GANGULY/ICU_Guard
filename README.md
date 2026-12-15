@@ -7,12 +7,14 @@ Register patients, record Nursing, Laboratory, ECG, and Doctor observations, and
 Requires Python 3.12 and Node.js 20.19+.
 
 ```powershell
-git clone https://github.com/SANCHARI-GANGULY/ICUGuard.git
-cd ICUGuard
+git clone https://github.com/SANCHARI-GANGULY/ICU_Guard.git
+cd ICU_Guard
 python -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 npm ci
 ```
+
+To persist synthetic/demo patient records in Supabase, copy `backend/.env.example` to `backend/.env`, then set `SUPABASE_URL` and `SUPABASE_ANON_KEY` from the Supabase project's API settings. Fill both values before starting with `ICUGUARD_STORAGE=supabase`; the backend reports an error rather than falling back when this mode is selected but the values are blank. Use `ICUGUARD_STORAGE=sqlite` for local storage instead. The backend uses Supabase REST and Storage APIs; no direct database URL is used, and credentials are not read by the frontend. Run `backend/supabase_schema.sql` once in Supabase's SQL Editor to create the tables, public demo policies, RPC, and private attachment bucket. Patient attachments accept PDF/JPEG/PNG files up to 10 MB. This configuration intentionally permits anonymous read/write access and is unsafe for real or identifiable patient records. The `.env` file is ignored by Git.
 
 Run these in separate terminals:
 
@@ -26,7 +28,7 @@ npm run dev
 
 Open [ICUGuard](http://127.0.0.1:5173). API documentation: [FastAPI docs](http://127.0.0.1:8000/docs). Windows users can also use `./scripts/start.ps1` after installing dependencies. On macOS/Linux, use `.venv/bin/python` instead of `./.venv/Scripts/python.exe`.
 
-The repository includes the trained model and metadata, so retraining is optional. Patient data starts empty on each new installation. Entered patient records persist in the local `backend/clinical.sqlite3` database, which is excluded from Git. Copying source code does not transfer patient records.
+The repository includes the trained model and metadata, so retraining is optional. Patient data starts empty on each new installation. With Supabase configured, operational patient records persist in its PostgreSQL database; otherwise they persist in the local `backend/clinical.sqlite3` database, which is excluded from Git. Copying source code does not transfer patient records.
 
 ## Patient workflow
 
